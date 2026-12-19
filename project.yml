@@ -7,7 +7,7 @@ options:
   indentWidth: 2
   developmentLanguage: "en"
   deploymentTarget:
-    iOS: 12.0
+    iOS: 15.0
 
 settings:
   DEVELOPMENT_TEAM: PN8K78V28P

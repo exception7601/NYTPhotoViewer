@@ -1,0 +1,38 @@
+diff --git a/NYTPhotoViewer/NYTScalingImageView.m b/NYTPhotoViewer/NYTScalingImageView.m
+index 0a0c6f7..7bac60d 100644
+--- a/NYTPhotoViewer/NYTScalingImageView.m
++++ b/NYTPhotoViewer/NYTScalingImageView.m
+@@ -55,8 +55,11 @@ - (void)didAddSubview:(UIView *)subview {
+ }
+ 
+ - (void)setFrame:(CGRect)frame {
++    CGSize previousSize = self.bounds.size;
+     [super setFrame:frame];
+-    [self updateZoomScale];
++    if (!CGSizeEqualToSize(previousSize, self.bounds.size)) {
++        [self updateZoomScale];
++    }
+     [self centerScrollViewContents];
+ }
+ 
+@@ -144,6 +147,7 @@ - (void)setupImageScrollView {
+     self.showsVerticalScrollIndicator = NO;
+     self.showsHorizontalScrollIndicator = NO;
+     self.bouncesZoom = YES;
++    self.maximumZoomScale = 3.0;
+     self.decelerationRate = UIScrollViewDecelerationRateFast;
+ }
+ 
+@@ -156,7 +160,11 @@ - (void)updateZoomScale {
+         CGSize imageSize = self.imageView.image.size;
+ #endif
+         CGRect scrollViewFrame = self.bounds;
+-        
++        if (imageSize.width <= 0 || imageSize.height <= 0 ||
++            scrollViewFrame.size.width <= 0 || scrollViewFrame.size.height <= 0) {
++            return;
++        }
++
+         CGFloat scaleWidth = scrollViewFrame.size.width / imageSize.width;
+         CGFloat scaleHeight = scrollViewFrame.size.height / imageSize.height;
+         CGFloat minScale = MIN(scaleWidth, scaleHeight);
